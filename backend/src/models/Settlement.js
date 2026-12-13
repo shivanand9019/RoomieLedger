@@ -41,4 +41,5 @@ const settlementSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model('Settlement', settlementSchema);
+module.exports =
+  mongoose.models.Settlement || mongoose.model('Settlement', settlementSchema);

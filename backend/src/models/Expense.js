@@ -81,4 +81,4 @@ const expenseSchema = new mongoose.Schema(
 expenseSchema.statics.CATEGORIES = EXPENSE_CATEGORIES;
 expenseSchema.statics.SPLIT_TYPES = SPLIT_TYPES;
 
-module.exports = mongoose.model('Expense', expenseSchema);
+module.exports = mongoose.models.Expense || mongoose.model('Expense', expenseSchema);

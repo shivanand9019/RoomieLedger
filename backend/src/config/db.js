@@ -6,7 +6,7 @@ const env = require('./env');
  * Connect to MongoDB using Mongoose.
  * Equivalent to Spring Boot auto-configuring MongoClient from application.properties.
  */
-async function connectDB(uri = env.mongoUri) {
+async function connectDB(uri = env.mongoUri, options = {}) {
   if (!uri) {
     throw new Error(
       'MONGODB_URI is missing. Add it to backend/.env or RoomieLedger/atlas-credentials.env'
@@ -23,7 +23,7 @@ async function connectDB(uri = env.mongoUri) {
     }
   }
 
-  const conn = await mongoose.connect(uri);
+  const conn = await mongoose.connect(uri, options);
   return conn;
 }
 
